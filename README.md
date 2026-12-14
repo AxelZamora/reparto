@@ -16,14 +16,11 @@ Probar siempre a 360×800 (DevTools → modo dispositivo) o en un Android real.
 
 ## Publicar (HTTPS, necesario para instalarla)
 
-**Netlify (actual):** https://reparto-fq1f3.netlify.app — para publicar cambios:
+**GitHub Pages (actual):** https://axelzamora.github.io/reparto/
 
-```bash
-npm run build
-npx netlify-cli deploy --prod --dir dist/reparto/browser --no-build
-```
+Se publica sola: cada push a `main` dispara `.github/workflows/deploy.yml`, que compila con `--base-href /reparto/` y copia `index.html` a `404.html` (así funcionan las rutas abiertas directo).
 
-La configuración (redirección SPA y caché) está en `netlify.toml`.
+> Si en la PC hay AdGuard u otro filtro HTTPS, modifica el `index.html` y el service worker se desactiva (no anda sin conexión). Excluir el sitio del filtrado.
 
 **Firebase Hosting**
 
